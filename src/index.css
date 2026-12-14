@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased scroll-smooth transition-colors duration-300;
+    font-feature-settings: "kern" 1, "liga" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Dedicated typography tuning for Gujarati & Hindi scripts */
+  html[lang="gu"],
+  html[lang="gu"] body {
+    font-family: 'Noto Sans Gujarati', 'Outfit', 'Inter', system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  html[lang="hi"],
+  html[lang="hi"] body {
+    font-family: 'Noto Sans Devanagari', 'Outfit', 'Inter', system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  /* Preserve connected Devanagari shirorekha & Gujarati matras by disabling artificial letter-spacing */
+  html[lang="gu"] *,
+  html[lang="hi"] * {
+    letter-spacing: 0em !important;
+  }
+
+  /* Prevent clipping of upper matras and lower conjuncts in Gujarati & Hindi */
+  html[lang="gu"] .leading-none,
+  html[lang="hi"] .leading-none {
+    line-height: 1.35 !important;
+  }
+
+  html[lang="gu"] .leading-tight,
+  html[lang="hi"] .leading-tight {
+    line-height: 1.42 !important;
+  }
+
+  html[lang="gu"] .leading-snug,
+  html[lang="hi"] .leading-snug {
+    line-height: 1.52 !important;
+  }
+
+  html[lang="gu"] .leading-relaxed,
+  html[lang="hi"] .leading-relaxed {
+    line-height: 1.8 !important;
+  }
+
+  /* Avoid synthetic browser oblique distortion on Indic scripts */
+  html[lang="gu"] .italic,
+  html[lang="hi"] .italic {
+    font-style: normal;
+  }
+  
+  /* Reset default root constraint if needed */
+  #root {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    border-inline: none !important;
+  }
+}
+
+.font-gujarati {
+  font-family: 'Noto Sans Gujarati', system-ui, sans-serif;
+  letter-spacing: 0em;
+  line-height: 1.5;
+}
+
+.font-hindi {
+  font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+  letter-spacing: 0em;
+  line-height: 1.5;
+}
+
+/* Smooth transitions */
+.transition-all-300 {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #0d9488;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0f766e;
+}
