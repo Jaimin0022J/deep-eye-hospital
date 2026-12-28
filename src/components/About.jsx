@@ -15,7 +15,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 const CONTACT_PHOTOS = {
   '09898528899': {
-    src: '/vm-patel.png',
+    src: '/vm-patel.jpg',
     imgClass: 'object-cover object-top',
   },
   '09638612295': {
